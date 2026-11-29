@@ -1,3 +1,5 @@
+![cost-blame](docs/images/header.png)
+
 # cost-blame
 
 [![Test](https://github.com/pfrederiksen/cost-blame/actions/workflows/test.yml/badge.svg)](https://github.com/pfrederiksen/cost-blame/actions/workflows/test.yml)
