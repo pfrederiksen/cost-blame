@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/olekukonko/tablewriter"
 	"github.com/pfrederiksen/cost-blame/internal/anomaly"
 	"github.com/pfrederiksen/cost-blame/internal/awsx"
 	"github.com/pfrederiksen/cost-blame/internal/output"
@@ -106,10 +105,8 @@ func printAnomaliesTable(anomalies []anomaly.Anomaly) error {
 		return nil
 	}
 
-	table := tablewriter.NewWriter(os.Stdout)
-	table.SetHeader([]string{"Key", "Current", "Mean", "Std Dev", "Z-Score", "Deviation %", "Severity"})
-	table.SetBorder(true)
-	table.SetAutoWrapText(false)
+	table := output.NewTable(os.Stdout)
+	table.Header("KEY", "CURRENT", "MEAN", "STD DEV", "Z-SCORE", "DEVIATION %", "SEVERITY")
 
 	for _, a := range anomalies {
 		severity := a.Severity
@@ -117,7 +114,7 @@ func printAnomaliesTable(anomalies []anomaly.Anomaly) error {
 			severity = "-"
 		}
 
-		table.Append([]string{
+		_ = table.Append([]string{
 			a.Key,
 			fmt.Sprintf("$%.2f", a.CurrentCost),
 			fmt.Sprintf("$%.2f", a.HistoricalMean),
@@ -128,7 +125,7 @@ func printAnomaliesTable(anomalies []anomaly.Anomaly) error {
 		})
 	}
 
-	table.Render()
+	_ = table.Render()
 	return nil
 }
 

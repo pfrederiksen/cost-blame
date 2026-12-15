@@ -7,6 +7,8 @@ import (
 	"os"
 
 	"github.com/olekukonko/tablewriter"
+	"github.com/olekukonko/tablewriter/renderer"
+	"github.com/olekukonko/tablewriter/tw"
 	"github.com/pfrederiksen/cost-blame/internal/cost"
 	"github.com/pfrederiksen/cost-blame/internal/inventory"
 )
@@ -22,6 +24,21 @@ type DeltaOutput struct {
 type ResourceOutput struct {
 	Resources []inventory.Resource `json:"resources"`
 	Service   string               `json:"service"`
+}
+
+// NewTable creates a table writer that draws ASCII borders in the style used by
+// earlier releases. Column alignment defaults to left; pass per-column
+// alignments to override individual columns.
+func NewTable(w io.Writer, alignments ...tw.Align) *tablewriter.Table {
+	return tablewriter.NewTable(w,
+		tablewriter.WithRenderer(renderer.NewBlueprint(tw.Rendition{
+			Symbols: tw.NewSymbols(tw.StyleASCII),
+		})),
+		tablewriter.WithRowAlignmentConfig(tw.CellAlignment{PerColumn: alignments}),
+		tablewriter.WithRowAutoWrap(tw.WrapNone),
+		tablewriter.WithHeaderAutoWrap(tw.WrapNone),
+		tablewriter.WithHeaderAutoFormat(tw.Off),
+	)
 }
 
 // PrintDeltas outputs cost deltas as table or JSON
@@ -56,18 +73,15 @@ func printDeltasTable(deltas []cost.Delta, includeToday bool) error {
 		return nil
 	}
 
-	table := tablewriter.NewWriter(os.Stdout)
-	table.SetHeader([]string{"Key", "Current", "Prior", "Delta", "Change %", "New?"})
-	table.SetBorder(true)
-	table.SetAutoWrapText(false)
-	table.SetColumnAlignment([]int{
-		tablewriter.ALIGN_LEFT,
-		tablewriter.ALIGN_RIGHT,
-		tablewriter.ALIGN_RIGHT,
-		tablewriter.ALIGN_RIGHT,
-		tablewriter.ALIGN_RIGHT,
-		tablewriter.ALIGN_CENTER,
-	})
+	table := NewTable(os.Stdout,
+		tw.AlignLeft,
+		tw.AlignRight,
+		tw.AlignRight,
+		tw.AlignRight,
+		tw.AlignRight,
+		tw.AlignCenter,
+	)
+	table.Header("KEY", "CURRENT", "PRIOR", "DELTA", "CHANGE %", "NEW?")
 
 	for _, d := range deltas {
 		newSpender := ""
@@ -80,7 +94,7 @@ func printDeltasTable(deltas []cost.Delta, includeToday bool) error {
 			pctStr = "NEW"
 		}
 
-		table.Append([]string{
+		_ = table.Append([]string{
 			d.Key,
 			fmt.Sprintf("$%.2f", d.CurrentCost),
 			fmt.Sprintf("$%.2f", d.PriorCost),
@@ -90,7 +104,7 @@ func printDeltasTable(deltas []cost.Delta, includeToday bool) error {
 		})
 	}
 
-	table.Render()
+	_ = table.Render()
 	return nil
 }
 
@@ -121,21 +135,19 @@ func printResourcesTable(resources []inventory.Resource) error {
 		return nil
 	}
 
-	table := tablewriter.NewWriter(os.Stdout)
-	table.SetHeader([]string{"ID", "Type", "Tags"})
-	table.SetBorder(true)
-	table.SetAutoWrapText(false)
+	table := NewTable(os.Stdout)
+	table.Header("ID", "TYPE", "TAGS")
 
 	for _, r := range resources {
 		tagsStr := formatTags(r.Tags)
-		table.Append([]string{
+		_ = table.Append([]string{
 			r.ID,
 			r.Type,
 			tagsStr,
 		})
 	}
 
-	table.Render()
+	_ = table.Render()
 	return nil
 }
 
