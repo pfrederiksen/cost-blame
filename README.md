@@ -90,7 +90,7 @@ make build
 
 - AWS credentials configured (via `~/.aws/credentials` or environment variables)
 - AWS Cost Explorer API access (requires payer account for multi-account visibility)
-- For building from source: Go 1.22+
+- For building from source: Go 1.24+
 
 ## Quick Start
 
