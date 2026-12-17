@@ -100,7 +100,7 @@ brews:
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     directory: Formula
     homepage: https://github.com/pfrederiksen/cost-blame
-    description: Local-first CLI to attribute AWS cost spikes to services, tags, and likely resources
+    description: Attribute AWS cost spikes to services, tags, and likely resources
     license: Apache-2.0
     test: |
       system "#{bin}/cost-blame", "--help"
