@@ -1,3 +1,5 @@
+version: 2
+
 project_name: cost-blame
 
 before:
@@ -25,7 +27,7 @@ builds:
     binary: cost-blame
 
 archives:
-  - format: tar.gz
+  - formats: [tar.gz]
     name_template: >-
       {{ .ProjectName }}_
       {{- .Version }}_
@@ -35,7 +37,7 @@ archives:
       {{- else }}{{ .Arch }}{{ end }}
     format_overrides:
       - goos: windows
-        format: zip
+        formats: [zip]
     files:
       - README.md
       - LICENSE
@@ -44,7 +46,7 @@ checksum:
   name_template: 'checksums.txt'
 
 snapshot:
-  name_template: "{{ incpatch .Version }}-next"
+  version_template: "{{ incpatch .Version }}-next"
 
 changelog:
   sort: asc
@@ -88,7 +90,7 @@ release:
 
     ### Using Go
     ```bash
-    go install github.com/pfrederiksen/cost-blame@{{.Version}}
+    go install github.com/pfrederiksen/cost-blame@{{ .Tag }}
     ```
 
 brews:
@@ -96,7 +98,7 @@ brews:
       owner: pfrederiksen
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
-    folder: Formula
+    directory: Formula
     homepage: https://github.com/pfrederiksen/cost-blame
     description: Local-first CLI to attribute AWS cost spikes to services, tags, and likely resources
     license: Apache-2.0
