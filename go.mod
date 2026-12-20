@@ -5,7 +5,7 @@ go 1.24
 require (
 	github.com/aws/aws-sdk-go-v2 v1.51.0
 	github.com/aws/aws-sdk-go-v2/config v1.33.30
-	github.com/aws/aws-sdk-go-v2/service/cloudfront v1.59.0
+	github.com/aws/aws-sdk-go-v2/service/cloudfront v1.80.1
 	github.com/aws/aws-sdk-go-v2/service/costexplorer v1.42.0
 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.354.0
 	github.com/aws/aws-sdk-go-v2/service/ecs v1.70.1
