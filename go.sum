@@ -34,8 +34,8 @@ github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.21.2 h1:Dj8IAXPET3/G5S
 github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.21.2/go.mod h1:fZZmE9FYwXPq/ov/+olCKdGQSq8NWgIGX54dO8zPedQ=
 github.com/aws/aws-sdk-go-v2/service/lambda v1.122.0 h1:bnm/upX6zjiBx6VixHmcNkpCrgkWhSxEhs72F+0rU/c=
 github.com/aws/aws-sdk-go-v2/service/lambda v1.122.0/go.mod h1:Dyl/8gFDHjWLpWjfb+tatov6Ou8W9oHlcMBbMDL+81E=
-github.com/aws/aws-sdk-go-v2/service/organizations v1.50.1 h1:N8ByyRKFico1O0ysCRJupnB7dyAAguu5H7rM1mDyApw=
-github.com/aws/aws-sdk-go-v2/service/organizations v1.50.1/go.mod h1:6WyPYQBJwPA/71gHpvO2f5O7yxn1uQZBm600CiXno1s=
+github.com/aws/aws-sdk-go-v2/service/organizations v1.66.3 h1:ZvLtTw2xWInRUrC017LrQo1X+uJxQUzWppAhVYERJvI=
+github.com/aws/aws-sdk-go-v2/service/organizations v1.66.3/go.mod h1:2iYAN8UrWhQAH05V3fucc45AZTVuTJFP50JqHoIsHo0=
 github.com/aws/aws-sdk-go-v2/service/rds v1.137.1 h1:ZRYbOyJdNAdzpSQXjO/p8HdhQk6ItmJBqZWPMop3xP0=
 github.com/aws/aws-sdk-go-v2/service/rds v1.137.1/go.mod h1:eejdVlkbs2ib9WYbCMZnJ7TlJqU74e2c3F7gHAxdebU=
 github.com/aws/aws-sdk-go-v2/service/resourcegroupstaggingapi v1.25.0 h1:Z7Ath4jnwTlSEZrwoIlJBQ2VsmZyK2LikMyVCkbFIw0=
