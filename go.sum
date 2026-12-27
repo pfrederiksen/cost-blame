@@ -14,8 +14,8 @@ github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.20 h1:6w1/IgCQ1c1Z6MqCd8
 github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.20/go.mod h1:A1jumYEo8ceKoQlC9WXX4lBGSJHrjEUthYGZDhDSOeg=
 github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.20 h1:zXQAwhRiycHJYRk70aDVq5+1aAa07GFW6MMByNKOmfY=
 github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.20/go.mod h1:qKCDzTCKRN+i50+Z0TlvmgaQ/VMEWwFVIn/NpkTRB50=
-github.com/aws/aws-sdk-go-v2/service/cloudfront v1.80.1 h1:qZmHdI8yhIGhPO0ca5KVfjOdgrf7yd8BsmG52xyexc8=
-github.com/aws/aws-sdk-go-v2/service/cloudfront v1.80.1/go.mod h1:65ctf+YAbeXkWkIWhUfegpn3xxXe6CFnSNK5+qgaoPQ=
+github.com/aws/aws-sdk-go-v2/service/cloudfront v1.81.1 h1:hR1yxwgE+IKghrd11G5XY5fkzJUqL76+C5FVnZVPyC8=
+github.com/aws/aws-sdk-go-v2/service/cloudfront v1.81.1/go.mod h1:Wgjb9DZe1rB36naFH5nrZW15ItpEGr0K4toNQBG+Qac=
 github.com/aws/aws-sdk-go-v2/service/costexplorer v1.42.0 h1:+3RfMcfrbJQZaYYCJN2tXGi12vHT+8lpEdJAxqyZigc=
 github.com/aws/aws-sdk-go-v2/service/costexplorer v1.42.0/go.mod h1:a6/GpE3Tnm014bqLO0PJBvtccOwFxkASInd5v1cgzjo=
 github.com/aws/aws-sdk-go-v2/service/ec2 v1.354.0 h1:YD8ki6ntaY990KEz6ngGhhXAqgemXmtG7vLaTIIrspI=
